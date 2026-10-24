@@ -1,0 +1,324 @@
+/*
+ * ─────────────────────────────────────────────────────────────
+ *  CONTENIDO DEL CURRÍCULUM
+ *  Todo lo que se ve en la página sale de este archivo.
+ *  Para agregar un trabajo nuevo:
+ *    1. Sube la imagen (o video) a assets/img/trabajos/
+ *    2. Copia uno de los bloques de "trabajos" y cambia los datos.
+ *  Categorías disponibles: logos, 3d, web, iot, contabilidad, presentaciones
+ *  Usa **texto** para poner algo en negrita.
+ * ─────────────────────────────────────────────────────────────
+ */
+window.CV = {
+  nombre: "Joaquín",
+  apellidos: "Verdejo Pinto",
+  alias: "JoakoVRD",
+  roles: ["Contabilidad", "Desarrollo web e IoT", "Diseño 3D"],
+  ubicacion: "Chillán, Región de Ñuble, Chile",
+  disponibilidad: "Disponibilidad inmediata",
+
+  // Frase corta del inicio
+  presentacion:
+    "Técnico en Contabilidad que programa, diseña en 3D y construye su propio hardware. Hago páginas web de punta a punta, sistemas IoT con ESP32 y modelos 3D para clientes de todo el mundo, y transmito en vivo mientras creo.",
+
+  // Párrafos de "Sobre mí"
+  perfil: [
+    "Soy **Técnico de Nivel Medio en Contabilidad** con un perfil multidisciplinario que combina la rigurosidad del trabajo contable con el desarrollo de software y el diseño 3D.",
+    "Programo en **Python** y **JavaScript**, desarrollo web de punta a punta, bases de datos y sistemas **IoT**, y he competido en **hackatones**. También sueldo componentes y fabrico mis propios proyectos. En **Fiverr** entregué modelos y renders a clientes internacionales.",
+    "Soy paciente, respetuoso y atento, con ganas reales de aprender y aportar desde el primer día.",
+  ],
+
+  contacto: {
+    correo: "joakovrd@gmail.com",
+    telefono: "+56 9 5953 4726",
+    whatsapp: "56959534726",
+    github: "https://github.com/JoakoVRD-Designer",
+    kick: "https://kick.com/joako-vrd",
+    discord: "https://discord.gg/sa296brC7w",
+  },
+
+  // Dirección pública de esta página (aparece en el PDF)
+  sitio: "https://joakovrd-designer.github.io/curriculum/",
+
+  // Archivo que se descarga con el botón "Descargar CV"
+  pdf: "assets/cv/CV-Joaquin-Verdejo-Pinto.pdf",
+
+  cifras: [
+    { valor: "3", texto: "áreas: contabilidad, software y diseño 3D" },
+    { valor: "0,25 s", texto: "de la web al ESP32 en DORN AGRO" },
+    { valor: "Fiverr", texto: "modelos y renders para clientes internacionales" },
+    { valor: "En vivo", texto: "creo en directo en Kick" },
+  ],
+
+  // Directos en Kick. La página revisa sola si estás transmitiendo.
+  enVivo: {
+    canal: "joako-vrd",
+    descripcion:
+      "Aquí jugamos, editamos y creamos en vivo. Me encanta mostrar cómo hago las cosas, desde el primer intento hasta el resultado final.",
+    temas: ["Diseño y modelado 3D", "Programación web", "Edición de video", "IA", "Juegos con el chat"],
+    // Grabaciones o clips que quieras destacar (además de los videos de Kick).
+    // Ejemplo: { titulo: "Modelando AXIOMA en Blender", url: "https://kick.com/joako-vrd/videos/...", miniatura: "assets/img/trabajos/mi-clip.webp", fecha: "2026-10-20" }
+    clips: [],
+  },
+
+  /*
+   * TRABAJOS (galería)
+   *  categorias: una o varias de las de arriba
+   *  tamano:     "normal" | "ancho" | "alto"
+   *  media:      lista de imágenes o videos que se ven al abrir el trabajo
+   *  ajuste:     "contain" para logos (se ve completo sobre el color de fondo)
+   */
+  trabajos: [
+    {
+      titulo: "AXIOMA Dona · despiece del prototipo",
+      categorias: ["3d"],
+      tamano: "ancho",
+      descripcion:
+        "Animación del prototipo de AXIOMA: el equipo armado se desarma y muestra cada pieza por dentro — anillo de luz, micrófonos 360°, parlantes, placa de control y base de carga USB-C.",
+      media: [
+        { tipo: "video", src: "assets/video/axioma-despiece.mp4", poster: "assets/img/trabajos/axioma-prototipo.webp", alt: "Video del prototipo AXIOMA desarmándose pieza por pieza" },
+      ],
+      enlaces: [{ texto: "Ver repositorio", url: "https://github.com/JoakoVRD-Designer/AXIOMA" }],
+    },
+    {
+      titulo: "Logo Joakovrd",
+      categorias: ["logos"],
+      tamano: "normal",
+      ajuste: "contain",
+      fondo: "#000000",
+      descripcion: "Mi marca personal: letras cromadas con efecto líquido. La uso en mis redes, mi perfil de GitHub y mis directos.",
+      media: [
+        { tipo: "imagen", src: "assets/img/logos/joakovrd.png", alt: "Logo Joakovrd en letras cromadas" },
+        { tipo: "imagen", src: "assets/img/logos/joakovrd-banner.webp", alt: "Banner de Joakovrd: interfaces web, automatización y diseño digital" },
+      ],
+    },
+    {
+      titulo: "AXIOMA Dona · modelo 3D",
+      categorias: ["3d"],
+      tamano: "normal",
+      descripcion:
+        "Modelo 3D propio del dispositivo físico de AXIOMA, hecho con three.js: doce caras planas, bordes biselados, anillo de luz y 13 × 4 cm de tamaño.",
+      media: [
+        { tipo: "imagen", src: "assets/img/trabajos/axioma-render.webp", alt: "Render 3D de AXIOMA Dona en vista lateral" },
+        { tipo: "imagen", src: "assets/img/trabajos/axioma-superior.webp", alt: "Render 3D de AXIOMA Dona visto desde arriba" },
+      ],
+    },
+    {
+      titulo: "Marca DORN",
+      categorias: ["logos"],
+      tamano: "normal",
+      ajuste: "contain",
+      fondo: "#0c140d",
+      descripcion: "Identidad de DORN AGRO: isotipo de brote y logotipo en degradado verde, usados en el sitio, la app y el ícono instalable.",
+      media: [
+        { tipo: "imagen", src: "assets/img/logos/dorn-isotipo.webp", alt: "Isotipo de DORN: un brote verde" },
+        { tipo: "imagen", src: "assets/img/logos/dorn-wordmark.webp", alt: "Logotipo DORN en degradado verde" },
+      ],
+    },
+    {
+      titulo: "DORN AGRO · sitio web",
+      categorias: ["web", "iot"],
+      tamano: "ancho",
+      descripcion:
+        "Portada cinematográfica del sitio de DORN AGRO, mi sistema de riego inteligente: video que avanza con el scroll, rápida y pensada para celulares de gama baja.",
+      media: [{ tipo: "imagen", src: "assets/img/trabajos/dorn-portada.webp", alt: "Portada del sitio DORN AGRO" }],
+      enlaces: [
+        { texto: "Ver sitio", url: "https://joakovrd-designer.github.io/dorn-agro/" },
+        { texto: "Probar la demo", url: "https://joakovrd-designer.github.io/dorn-agro/app.html?demo" },
+      ],
+    },
+    {
+      titulo: "DORN AGRO · app en el celular",
+      categorias: ["web", "iot"],
+      tamano: "alto",
+      posicion: "top",
+      descripcion: "App web instalable (PWA) para manejar el riego desde el celular, con panel en vivo y funcionamiento sin conexión.",
+      media: [{ tipo: "imagen", src: "assets/img/trabajos/dorn-movil.webp", alt: "App DORN AGRO en un celular" }],
+      enlaces: [{ texto: "Probar la demo", url: "https://joakovrd-designer.github.io/dorn-agro/app.html?demo" }],
+    },
+    {
+      titulo: "DORN AGRO · panel en tiempo real",
+      categorias: ["iot", "web"],
+      tamano: "normal",
+      descripcion:
+        "Panel conectado a un ESP32-S3 por MQTT cifrado: estado de la bomba, humedad del suelo, temperatura, corriente y batería en vivo. Cada orden va firmada con HMAC-SHA256.",
+      media: [{ tipo: "imagen", src: "assets/img/trabajos/dorn-panel.webp", alt: "Panel de análisis de DORN AGRO con la bomba encendida" }],
+      enlaces: [{ texto: "Probar la demo", url: "https://joakovrd-designer.github.io/dorn-agro/app.html?demo" }],
+    },
+    {
+      titulo: "AXIOMA · logo",
+      categorias: ["logos"],
+      tamano: "normal",
+      ajuste: "contain",
+      fondo: "#141414",
+      descripcion: "Una A dentro de un hexágono, con tres puntos que son IA distintas conectadas que se revisan entre sí.",
+      media: [{ tipo: "imagen", src: "assets/img/logos/axioma.svg", alt: "Logo de AXIOMA" }],
+    },
+    {
+      titulo: "Contabilidad · fábrica de camisas",
+      categorias: ["contabilidad"],
+      tamano: "alto",
+      posicion: "top",
+      descripcion:
+        "Ejercicio completo de costos resuelto paso a paso: materia prima, mano de obra, CIF, costo de ventas, gastos y **estado de resultados** hasta la utilidad neta.",
+      media: [
+        { tipo: "imagen", src: "assets/img/trabajos/contabilidad-costos.webp", alt: "Detalle completo del cálculo: de la materia prima a la utilidad neta" },
+        { tipo: "imagen", src: "assets/img/trabajos/contabilidad-hoja-costos.webp", alt: "Hoja de costos de ventas industriales llena" },
+        { tipo: "imagen", src: "assets/img/trabajos/contabilidad-estado-resultados.webp", alt: "Estado de resultados lleno" },
+      ],
+      enlaces: [{ texto: "Ver repositorio", url: "https://github.com/JoakoVRD-Designer/contabilidad" }],
+    },
+    {
+      titulo: "Portadas para mis servicios en Fiverr",
+      categorias: ["web"],
+      tamano: "ancho",
+      descripcion: "Diseño de las portadas con las que ofrezco páginas web: webs cinematográficas, paneles en tiempo real con IA y diseño móvil primero.",
+      media: [
+        { tipo: "imagen", src: "assets/img/trabajos/fiverr-webs-cinematograficas.webp", alt: "Portada: webs que se sienten como una película" },
+        { tipo: "imagen", src: "assets/img/trabajos/fiverr-apps-tiempo-real.webp", alt: "Portada: paneles en tiempo real con IA" },
+        { tipo: "imagen", src: "assets/img/trabajos/fiverr-movil-primero.webp", alt: "Portada: perfecta en cada celular" },
+      ],
+    },
+    {
+      titulo: "AXIOMA · presentación web",
+      categorias: ["presentaciones"],
+      tamano: "normal",
+      descripcion:
+        "Presentación hecha como página web, con notas del orador y atajos de teclado, para el ramo Innovación tecnológica y sociedad.",
+      media: [{ tipo: "imagen", src: "assets/img/trabajos/axioma-presentacion.webp", alt: "Diapositiva de AXIOMA: a cada problema, una función" }],
+      enlaces: [{ texto: "Ver repositorio", url: "https://github.com/JoakoVRD-Designer/AXIOMA" }],
+    },
+    {
+      titulo: "Exportaciones · presentación web",
+      categorias: ["presentaciones"],
+      tamano: "normal",
+      descripcion: "Presentación web sobre comercio exterior: ventajas, desafíos, Incoterms y un caso de importación.",
+      media: [{ tipo: "imagen", src: "assets/img/trabajos/presentacion-exportaciones.webp", alt: "Portada de la presentación Exportaciones" }],
+      enlaces: [{ texto: "Ver presentación", url: "https://joakovrd-designer.github.io/fps-juego/" }],
+    },
+    {
+      titulo: "Personal Profile",
+      categorias: ["web"],
+      tamano: "normal",
+      descripcion: "Mi perfil web con efectos, música y un editor visual que guarda y publica los cambios en GitHub con un botón.",
+      media: [{ tipo: "imagen", src: "assets/img/trabajos/personal-profile.webp", alt: "Perfil web de JoakoVRD" }],
+      enlaces: [
+        { texto: "Ver perfil", url: "https://joakovrd-designer.github.io/Personal-Profile/" },
+        { texto: "Código", url: "https://github.com/JoakoVRD-Designer/Personal-Profile" },
+      ],
+    },
+  ],
+
+  // PROYECTOS (con más detalle técnico)
+  proyectos: [
+    {
+      nombre: "DORN AGRO",
+      bajada: "Riego inteligente con IoT e IA",
+      destacado: true,
+      imagen: "assets/img/trabajos/dorn-panel.webp",
+      logo: "assets/img/logos/dorn-isotipo.webp",
+      descripcion:
+        "Sistema de riego para pequeños agricultores: un **ESP32-S3** con sensores controla una bomba de nanoburbujas y una **app web instalable** lo maneja en tiempo real desde cualquier parte del mundo, con un asistente de IA que lee los sensores, consulta el clima y decide cuándo regar.",
+      puntos: [
+        "Firmware en C++ con protecciones por sobrecorriente, batería baja y tiempo máximo; las reglas de riego viven en la placa.",
+        "MQTT sobre TLS y órdenes firmadas con HMAC-SHA256: tener acceso al servidor no basta para mover la bomba.",
+        "Cuentas con Firebase y demo con un ESP32 simulado que recorre el mismo código que el equipo real.",
+      ],
+      metricas: [
+        { valor: "0,25 s", texto: "de la web al equipo y vuelta" },
+        { valor: "13 s", texto: "arranque y conexión cifrada (probado en simulador)" },
+      ],
+      tecnologias: ["ESP32-S3", "C++", "MQTT", "Firebase", "PWA", "IA"],
+      enlaces: [
+        { texto: "Ver sitio", url: "https://joakovrd-designer.github.io/dorn-agro/" },
+        { texto: "Probar la demo", url: "https://joakovrd-designer.github.io/dorn-agro/app.html?demo" },
+        { texto: "Código", url: "https://github.com/JoakoVRD-Designer/dorn-agro" },
+      ],
+    },
+    {
+      nombre: "AXIOMA",
+      bajada: "Router de IA + dispositivo físico",
+      logo: "assets/img/logos/axioma.svg",
+      descripcion:
+        "Proyecto en equipo: une varias IA en un solo lugar, elige la mejor para cada tarea y hace que otra la revise antes de entregar. Incluye logo, presentación web y el modelo 3D del dispositivo.",
+      tecnologias: ["three.js", "HTML", "Diseño 3D"],
+      enlaces: [{ texto: "Repositorio", url: "https://github.com/JoakoVRD-Designer/AXIOMA" }],
+    },
+    {
+      nombre: "Conexión Servicio",
+      bajada: "Pedidos y portal de cliente",
+      logo: "assets/img/logos/conexion-servicio.svg",
+      descripcion:
+        "Sistema para vender creación de páginas web en varias tiendas a la vez: pedidos, portal del cliente con chat y revisiones, pagos, entregas y un panel con IA. Incluye pruebas automáticas del flujo.",
+      tecnologias: ["Node.js", "Express", "IA", "Tests"],
+      enlaces: [{ texto: "Repositorio", url: "https://github.com/JoakoVRD-Designer/Conexion-Servicio" }],
+    },
+    {
+      nombre: "Tribridge",
+      bajada: "CLI para coordinar agentes de IA",
+      descripcion:
+        "Herramienta de línea de comandos para que Claude Code, Codex y Antigravity se deleguen trabajo y se revisen entre sí. Node puro, sin dependencias, funciona en Windows y tiene tests automáticos.",
+      tecnologias: ["Node.js", "CLI", "Tests"],
+      enlaces: [{ texto: "Repositorio", url: "https://github.com/JoakoVRD-Designer/tribridge" }],
+    },
+    {
+      nombre: "Contabilidad (Chile)",
+      bajada: "Paquete Python contable",
+      descripcion:
+        "Libro diario, mayor, balance, estados financieros, IVA, honorarios, depreciación y remuneraciones con la normativa chilena. Cada asiento se valida (debe = haber) y hay ejercicios de clases resueltos.",
+      tecnologias: ["Python", "Contabilidad", "Tests"],
+      enlaces: [{ texto: "Repositorio", url: "https://github.com/JoakoVRD-Designer/contabilidad" }],
+    },
+  ],
+
+  experiencia: [
+    {
+      cargo: "Diseñador 3D Freelance",
+      lugar: "Fiverr · Clientes internacionales",
+      etiqueta: "Remoto",
+      puntos: [
+        "Modelado, texturizado y renderizado de productos y piezas con **SolidWorks, Blender, Cinema 4D y KeyShot**.",
+        "Trato directo con clientes y entregas iterativas hasta su aprobación.",
+        "Gestión autónoma de varios proyectos a la vez, cumpliendo plazos.",
+      ],
+    },
+    {
+      cargo: "Desarrollador Web y de Software",
+      lugar: "Proyectos propios, open source en GitHub y hackatones",
+      etiqueta: "Independiente",
+      puntos: [
+        "Desarrollo web **frontend y backend** con **Python** y **JavaScript**.",
+        "Diseño e implementación de **bases de datos** para mis proyectos.",
+        "Prototipos funcionales en **hackatones**, en equipo y bajo presión.",
+      ],
+    },
+  ],
+
+  formacion: [
+    {
+      titulo: "Técnico de Nivel Medio en Contabilidad",
+      lugar: "Liceo Bicentenario de Excelencia INSUCO Chillán",
+      etiqueta: "Egresado",
+      descripcion: "Registro de transacciones, conciliaciones bancarias, estados financieros básicos y legislación tributaria y laboral.",
+    },
+  ],
+
+  habilidades: [
+    {
+      grupo: "Programación",
+      niveles: [
+        { nombre: "Python", nivel: "Medio-alto", valor: 78 },
+        { nombre: "JavaScript", nivel: "Medio-alto", valor: 78 },
+        { nombre: "C++", nivel: "Básico-medio", valor: 45 },
+      ],
+    },
+    { grupo: "Diseño 3D", items: ["SolidWorks", "Blender", "Cinema 4D", "KeyShot", "three.js"] },
+    { grupo: "Desarrollo web", items: ["HTML / CSS", "Node.js", "Express", "Firebase", "Bases de datos", "Git / GitHub", "PWA"] },
+    { grupo: "Electrónica y taller", items: ["ESP32-S3", "IoT", "MQTT", "Soldadura", "Fabricación"] },
+    { grupo: "Contabilidad", items: ["Libro diario y mayor", "Conciliaciones bancarias", "Estados financieros", "IVA y F29", "Remuneraciones", "Legislación tributaria y laboral"] },
+    { grupo: "IA y automatización", items: ["Claude Code", "Codex", "Gemini", "Agentes con herramientas", "Automatización de tareas"] },
+  ],
+
+  idiomas: [{ nombre: "Español", nivel: "Nativo" }],
+  cualidades: ["Paciente", "Respetuoso", "Atento al detalle", "Responsable", "Proactivo y con ganas de aprender"],
+};

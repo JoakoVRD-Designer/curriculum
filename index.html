@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joaquín Verdejo Pinto · Currículum</title>
+  <meta name="description" content="Joaquín Verdejo Pinto (JoakoVRD): Técnico en Contabilidad, desarrollador web e IoT y diseñador 3D en Chillán, Chile. Trabajos, logos, proyectos y directos en vivo.">
+  <meta name="theme-color" content="#0b0708">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:title" content="Joaquín Verdejo Pinto · Contabilidad, desarrollo web e IoT, diseño 3D">
+  <meta property="og:description" content="Mira mis trabajos, logos, proyectos y mis directos mientras creo.">
+  <meta property="og:url" content="https://joakovrd-designer.github.io/curriculum/">
+  <meta property="og:image" content="https://joakovrd-designer.github.io/curriculum/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Joaquín Verdejo Pinto",
+    "alternateName": "JoakoVRD",
+    "jobTitle": "Técnico en Contabilidad · Desarrollador web e IoT · Diseñador 3D",
+    "email": "mailto:joakovrd@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Chillán", "addressRegion": "Ñuble", "addressCountry": "CL" },
+    "alumniOf": "Liceo Bicentenario de Excelencia INSUCO Chillán",
+    "sameAs": ["https://github.com/JoakoVRD-Designer", "https://kick.com/joako-vrd"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner wrap">
+      <a class="nav__brand" href="#inicio" aria-label="Ir al inicio">
+        <img src="assets/img/logos/jv.svg" alt="" width="36" height="36">
+        <span>Joaquín Verdejo</span>
+      </a>
+      <nav class="nav__links" aria-label="Secciones">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#trabajos">Trabajos</a>
+        <a href="#en-vivo">En vivo</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="live-pill" id="live-pill" href="#en-vivo" data-estado="cargando">
+          <span class="live-pill__dot" aria-hidden="true"></span>
+          <span class="live-pill__text">Kick</span>
+        </a>
+        <a class="btn btn--small btn--primary" id="nav-cv" href="assets/cv/CV-Joaquin-Verdejo-Pinto.pdf" download>CV</a>
+        <button class="nav__menu" id="nav-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-mobile">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="nav__mobile" id="nav-mobile" aria-label="Secciones" hidden>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#en-vivo">En vivo</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-label="Presentación"></section>
+    <section class="marcas" id="marcas" aria-label="Logos que he diseñado"></section>
+    <section class="section" id="sobre-mi" aria-labelledby="t-sobre-mi"></section>
+    <section class="section" id="trabajos" aria-labelledby="t-trabajos"></section>
+    <section class="section section--live" id="en-vivo" aria-labelledby="t-en-vivo"></section>
+    <section class="section" id="proyectos" aria-labelledby="t-proyectos"></section>
+    <section class="section" id="experiencia" aria-labelledby="t-experiencia"></section>
+    <section class="section" id="habilidades" aria-labelledby="t-habilidades"></section>
+    <section class="section section--contact" id="contacto" aria-labelledby="t-contacto"></section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer__frame">
+      <button class="viewer__close" type="button" data-accion="cerrar" aria-label="Cerrar"></button>
+      <div class="viewer__stage" id="viewer-stage"></div>
+      <button class="viewer__nav viewer__nav--prev" type="button" data-accion="anterior" aria-label="Anterior"></button>
+      <button class="viewer__nav viewer__nav--next" type="button" data-accion="siguiente" aria-label="Siguiente"></button>
+      <div class="viewer__info">
+        <p class="viewer__meta" id="viewer-meta"></p>
+        <h3 class="viewer__title" id="viewer-title"></h3>
+        <p class="viewer__desc" id="viewer-desc"></p>
+        <div class="viewer__links" id="viewer-links"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript wrap">
+      <h1>Joaquín Verdejo Pinto</h1>
+      <p>Contabilidad · Desarrollo web e IoT · Diseño 3D — Chillán, Chile.</p>
+      <p><a href="mailto:joakovrd@gmail.com">joakovrd@gmail.com</a> · <a href="https://github.com/JoakoVRD-Designer">GitHub</a> · <a href="assets/cv/CV-Joaquin-Verdejo-Pinto.pdf">Descargar CV (PDF)</a></p>
+    </div>
+  </noscript>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
