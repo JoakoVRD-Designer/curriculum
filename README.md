@@ -50,13 +50,21 @@ Puedes poner varias imágenes en `media` (se recorren con las flechas) o un vide
 
 En `enVivo` está el canal de Kick (`joako-vrd`). La página consulta Kick cada 2 minutos: si estás en vivo, el botón del menú se pone rojo («En vivo») y se carga el reproductor. Las grabaciones de Kick aparecen solas; si quieres destacar otros clips, agrégalos en `enVivo.clips`.
 
-### Actualizar el PDF del CV
+### Los dos CV en PDF
 
-El botón «Descargar CV» entrega `assets/cv/CV-Joaquin-Verdejo-Pinto.pdf`. La página tiene un diseño especial para imprimir, así que para regenerarlo después de cambiar `data.js`:
+| Archivo | Para qué | Se arma desde |
+|---|---|---|
+| `assets/cv/CV-Joaquin-Verdejo-Pinto.pdf` | **Postular** (portales, correos a empresas). 1 página, una sola columna, sin tablas ni gráficos: lo leen bien los sistemas que filtran CV (ATS). Es el del botón «Descargar CV». | `cv.html` |
+| `assets/cv/CV-Joaquin-Verdejo-Pinto-diseno.pdf` | Entregar en mano o mostrar. 2 páginas, con el diseño de la web. | `index.html` |
 
-1. Abre la página en Chrome → `Ctrl + P`.
+El CV de 1 página usa `cvUnaPagina` (resumen, proyectos y habilidades cortas) y `cvPuntos` (viñetas cortas de cada experiencia) de `data.js`; lo demás sale de experiencia y formación. Para adaptarlo a una oferta, cambia esas viñetas con las palabras del aviso.
+
+Para regenerar cualquiera de los dos después de cambiar `data.js`:
+
+1. Abre `cv.html` (o la página principal) en Chrome → `Ctrl + P`.
 2. Destino: **Guardar como PDF**, tamaño A4, márgenes predeterminados y activa **Gráficos de fondo**.
-3. Guarda el archivo encima de `assets/cv/CV-Joaquin-Verdejo-Pinto.pdf`.
+3. Guarda el archivo encima del PDF que corresponde.
+4. Revisa que el de 1 página siga en **1 página**. Para ver cómo lo lee un filtro automático, copia todo su texto y pégalo en el Bloc de notas: debe leerse en orden.
 
 ## Publicarla en GitHub Pages
 
@@ -70,9 +78,11 @@ Si publicas en otra dirección, cámbiala en `sitio` (en `data.js`) y en las eti
 
 ```
 index.html                 estructura de la página
+cv.html                    CV de 1 página (se rellena con data.js)
 assets/js/data.js          ← contenido (edita aquí)
 assets/js/main.js          dibuja la página, galería, visor y directos
 assets/css/styles.css      diseño de pantalla y de impresión
+assets/css/cv.css, assets/js/cv.js   diseño y armado del CV de 1 página
 assets/img/logos/          logos y marcas
 assets/img/trabajos/       imágenes del portafolio
 assets/video/              videos

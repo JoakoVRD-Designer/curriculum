@@ -154,6 +154,13 @@
             el("a", { class: "btn btn--ghost", href: CV.pdf, download: true }, icon("download"), "Descargar CV")
           ),
           el(
+            "p",
+            { class: "hero__cvnote" },
+            "CV de 1 página, listo para postular: ",
+            el("a", { href: "cv.html" }, "verlo en línea"),
+            CV.pdfDiseno ? [" · ", el("a", { href: CV.pdfDiseno, download: true }, "versión con diseño")] : null
+          ),
+          el(
             "ul",
             { class: "social", role: "list" },
             redes.map((r) => el("li", null, el("a", { class: "social__link", ...linkAttrs(r.url), "aria-label": r.nombre, title: r.nombre }, icon(r.icono))))
@@ -626,12 +633,12 @@
   /* ── Experiencia y formación ────────────────────────────────── */
   function renderExperiencia() {
     const s = document.getElementById("experiencia");
-    const item = (titulo, lugar, etiqueta, cuerpo) =>
+    const item = (titulo, lugar, fecha, etiqueta, cuerpo) =>
       el(
         "li",
         { class: "tl__item reveal" },
         el("div", { class: "tl__head" }, el("h4", null, titulo), etiqueta ? el("span", { class: "badge" }, etiqueta) : null),
-        el("p", { class: "tl__place" }, lugar),
+        el("p", { class: "tl__place" }, fecha ? `${lugar} · ${fecha}` : lugar),
         cuerpo
       );
 
@@ -650,7 +657,7 @@
             el(
               "ol",
               { class: "tl" },
-              CV.experiencia.map((e) => item(e.cargo, e.lugar, e.etiqueta, el("ul", { class: "bullets" }, e.puntos.map((p) => el("li", null, rich(p))))))
+              CV.experiencia.map((e) => item(e.cargo, e.lugar, e.fecha, e.etiqueta, el("ul", { class: "bullets" }, e.puntos.map((p) => el("li", null, rich(p))))))
             )
           ),
           el(
@@ -660,7 +667,7 @@
             el(
               "ol",
               { class: "tl" },
-              CV.formacion.map((f) => item(f.titulo, f.lugar, f.etiqueta, el("p", { class: "tl__desc" }, rich(f.descripcion))))
+              CV.formacion.map((f) => item(f.titulo, f.lugar, f.fecha, f.etiqueta, el("p", { class: "tl__desc" }, rich(f.descripcion))))
             )
           )
         )

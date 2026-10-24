@@ -261,6 +261,9 @@ strong { color: var(--text); font-weight: 650; }
   margin-right: 8px; font: 600 11.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .14em; color: #ffc1c7;
 }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.hero__cvnote { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.hero__cvnote a { color: var(--text-2); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.hero__cvnote a:hover { color: #fff; text-decoration-color: var(--accent-2); }
 
 .social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .social__link {
@@ -667,7 +670,7 @@ strong { color: var(--text); font-weight: 650; }
   * { box-shadow: none !important; text-shadow: none !important; }
   .reveal { opacity: 1 !important; transform: none !important; }
 
-  .nav, .skip, .hero__bg, .hero__visual, .hero__cta, .social, .eyebrow, .stats, .marcas,
+  .nav, .skip, .hero__bg, .hero__visual, .hero__cta, .hero__cvnote, .social, .eyebrow, .stats, .marcas,
   #en-vivo, #contacto, .footer, .viewer, .feature__media, .about__card .facts,
   .project__logo, .feature__logo, .section__intro, .kicker, noscript,
   .filters, .work__media, .work__play, .work__count, .work__tags { display: none !important; }

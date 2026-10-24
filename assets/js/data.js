@@ -44,8 +44,47 @@ window.CV = {
   // Dirección pública de esta página (aparece en el PDF)
   sitio: "https://joakovrd-designer.github.io/curriculum/",
 
-  // Archivo que se descarga con el botón "Descargar CV"
+  // CV para postular: 1 página, una sola columna, sin gráficos (lo leen bien los sistemas de selección).
+  // Se arma solo en cv.html; ábrelo y usa Imprimir → Guardar como PDF para actualizarlo.
   pdf: "assets/cv/CV-Joaquin-Verdejo-Pinto.pdf",
+  // Versión con diseño (2 páginas), para entregar en mano o mandar por correo
+  pdfDiseno: "assets/cv/CV-Joaquin-Verdejo-Pinto-diseno.pdf",
+
+  // Contenido extra del CV de 1 página (cv.html). Lo demás sale de experiencia, formación y habilidades.
+  cvUnaPagina: {
+    resumen:
+      "Técnico de Nivel Medio en Contabilidad con formación en planillas Excel con fórmulas, libro de compras y ventas, Formulario 29 y análisis de estados financieros. También desarrollo software, sistemas IoT y diseño 3D. Busco mi práctica profesional en contabilidad.",
+    proyectos: [
+      {
+        nombre: "Planilla F29 y libros contables",
+        detalle: "Excel con fórmulas · Cálculo y Registros de Impuestos · 2026",
+        puntos: [
+          "Armé el libro de compras y ventas (5 compras y 5 ventas), el libro diario, el Formulario 29 y la DJ F3500 de una empresa con retención total de IVA.",
+          "Crucé 7 montos entre los libros, el F29 y la DJ F3500: los 7 cuadran.",
+        ],
+      },
+      {
+        nombre: "Análisis financiero de AFP Capital",
+        detalle: "Estados financieros auditados 2025 vs 2024",
+        puntos: ["Calculé 6 ratios y la variación de 8 partidas: la razón corriente cayó de 1,01 a 0,92."],
+      },
+      {
+        nombre: "DORN AGRO · riego inteligente con IoT e IA",
+        detalle: "ESP32-S3, C++, MQTT, Firebase, app web",
+        enlace: "https://joakovrd-designer.github.io/dorn-agro/",
+        puntos: [
+          "Las órdenes de la app web llegan al equipo y se confirman en 0,25 s, cifradas y firmadas.",
+          "Hice el estudio de prefactibilidad y el modelo de negocio: plan gratis y Premium de $5.000/mes.",
+        ],
+      },
+    ],
+    // Habilidades resumidas para que el CV quepa en 1 página
+    habilidades: [
+      { grupo: "Contabilidad", items: ["Excel con fórmulas", "libro de compras y ventas", "Formulario 29 (IVA)", "libro diario y mayor", "conciliaciones bancarias", "estados financieros y ratios", "remuneraciones"] },
+      { grupo: "Software", items: ["Python y JavaScript (medio-alto)", "C++ (básico)", "Node.js", "Express", "Firebase", "Git"] },
+      { grupo: "Diseño 3D y electrónica", items: ["SolidWorks", "Blender", "Cinema 4D", "KeyShot", "ESP32", "IoT", "soldadura"] },
+    ],
+  },
 
   cifras: [
     { valor: "F29", texto: "planilla con libros, diario y DJ 3500 que cuadran" },
@@ -335,11 +374,16 @@ window.CV = {
   experiencia: [
     {
       cargo: "Proyecto DORN · Torneo de Innovación",
-      lugar: "Instituto Tecnológico UCSC, sede Chillán · 2026",
+      lugar: "Instituto Tecnológico UCSC, sede Chillán",
+      fecha: "2026",
       etiqueta: "En curso",
       puntos: [
+        "Desarrollo el prototipo de riego inteligente **DORN** (ESP32, sensores y app web) para el torneo de innovación de la sede.",
+        "Gestioné la solicitud de recursos a la sede: cofinanciamiento 50/50 de $30.000 en insumos, impresión 3D del chasis diseñado en **SolidWorks** y apoyo técnico para integrar las placas (**ESP32-P4** y Arduino).",
+      ],
+      cvPuntos: [
         "Desarrollo el prototipo de riego inteligente **DORN** para el torneo de innovación de la sede.",
-        "Preparé la solicitud de recursos a la sede: cofinanciamiento 50/50 de los insumos, impresión 3D del chasis diseñado en **SolidWorks** y apoyo técnico para integrar las placas (**ESP32-P4** y Arduino).",
+        "Gestioné recursos con la sede: cofinanciamiento 50/50 de $30.000 en insumos e impresión 3D del chasis diseñado en **SolidWorks**.",
       ],
     },
     {
@@ -351,6 +395,10 @@ window.CV = {
         "Trato directo con clientes y entregas iterativas hasta su aprobación.",
         "Gestión autónoma de varios proyectos a la vez, cumpliendo plazos.",
       ],
+      // Versión corta para el CV de 1 página
+      cvPuntos: [
+        "Modelé y rendericé productos y piezas con **SolidWorks, Blender, Cinema 4D y KeyShot**, con entregas iterativas hasta la aprobación de cada cliente.",
+      ],
     },
     {
       cargo: "Desarrollador Web y de Software",
@@ -360,6 +408,9 @@ window.CV = {
         "Desarrollo web **frontend y backend** con **Python** y **JavaScript**.",
         "Diseño e implementación de **bases de datos** para mis proyectos.",
         "Prototipos funcionales en **hackatones**, en equipo y bajo presión.",
+      ],
+      cvPuntos: [
+        "Desarrollo aplicaciones web completas con **Python**, **JavaScript** y **Node.js**, y construí prototipos en **hackatones**, en equipo y bajo presión.",
       ],
     },
   ],
