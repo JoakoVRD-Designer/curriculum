@@ -25,7 +25,7 @@ python3 -m http.server 8080
 ```js
 {
   titulo: "Logo para Panadería Ñuble",
-  categorias: ["logos"],          // logos, 3d, web, iot, contabilidad, presentaciones
+  categorias: ["logos"],          // contabilidad, planillas, 3d, logos, web, iot, presentaciones
   tamano: "normal",               // normal | ancho | alto
   ajuste: "contain",              // solo para logos: se ve completo sobre el fondo
   fondo: "#111111",
@@ -39,6 +39,12 @@ python3 -m http.server 8080
 
 Puedes poner varias imágenes en `media` (se recorren con las flechas) o un video:
 `{ tipo: "video", src: "assets/video/mi-video.mp4", poster: "assets/img/trabajos/portada.webp" }`.
+
+### Lo que sale en el PDF
+
+- `objetivo` es la frase que va después de «Busco», en el inicio y en el PDF.
+- En el PDF, la galería se convierte en la lista **Trabajos de contabilidad** (los trabajos con la categoría `contabilidad`).
+- Un proyecto con `enPdf: false` se ve en la web pero no en el PDF, para que el CV quede en 2 páginas.
 
 ### Directos
 

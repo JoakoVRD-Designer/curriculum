@@ -5,7 +5,7 @@
  *  Para agregar un trabajo nuevo:
  *    1. Sube la imagen (o video) a assets/img/trabajos/
  *    2. Copia uno de los bloques de "trabajos" y cambia los datos.
- *  Categorías disponibles: logos, 3d, web, iot, contabilidad, presentaciones
+ *  Categorías disponibles: contabilidad, planillas, 3d, logos, web, iot, presentaciones
  *  Usa **texto** para poner algo en negrita.
  * ─────────────────────────────────────────────────────────────
  */
@@ -17,13 +17,17 @@ window.CV = {
   ubicacion: "Chillán, Región de Ñuble, Chile",
   disponibilidad: "Disponibilidad inmediata",
 
+  // Qué buscas, después de la palabra "Busco". Los reclutadores lo leen primero (sale en el inicio y en el PDF)
+  objetivo:
+    "mi práctica profesional en contabilidad o mi primer empleo. También tomo proyectos de desarrollo web y diseño 3D.",
+
   // Frase corta del inicio
   presentacion:
     "Técnico en Contabilidad que programa, diseña en 3D y construye su propio hardware. Hago páginas web de punta a punta, sistemas IoT con ESP32 y modelos 3D para clientes de todo el mundo, y transmito en vivo mientras creo.",
 
   // Párrafos de "Sobre mí"
   perfil: [
-    "Soy **Técnico de Nivel Medio en Contabilidad** con un perfil multidisciplinario que combina la rigurosidad del trabajo contable con el desarrollo de software y el diseño 3D.",
+    "Soy **Técnico de Nivel Medio en Contabilidad** con un perfil multidisciplinario que combina la rigurosidad del trabajo contable con el desarrollo de software y el diseño 3D. Trabajo con **planillas Excel con fórmulas**: libro de compras y ventas, libro diario, **Formulario 29** y análisis de ratios financieros.",
     "Programo en **Python** y **JavaScript**, desarrollo web de punta a punta, bases de datos y sistemas **IoT**, y he competido en **hackatones**. También sueldo componentes y fabrico mis propios proyectos. En **Fiverr** entregué modelos y renders a clientes internacionales.",
     "Soy paciente, respetuoso y atento, con ganas reales de aprender y aportar desde el primer día.",
   ],
@@ -44,7 +48,7 @@ window.CV = {
   pdf: "assets/cv/CV-Joaquin-Verdejo-Pinto.pdf",
 
   cifras: [
-    { valor: "3", texto: "áreas: contabilidad, software y diseño 3D" },
+    { valor: "F29", texto: "planilla con libros, diario y DJ 3500 que cuadran" },
     { valor: "0,25 s", texto: "de la web al ESP32 en DORN AGRO" },
     { valor: "Fiverr", texto: "modelos y renders para clientes internacionales" },
     { valor: "En vivo", texto: "creo en directo en Kick" },
@@ -81,6 +85,33 @@ window.CV = {
       enlaces: [{ texto: "Ver repositorio", url: "https://github.com/JoakoVRD-Designer/AXIOMA" }],
     },
     {
+      titulo: "Planilla F29 · cambio de sujeto de IVA",
+      categorias: ["contabilidad", "planillas"],
+      tamano: "alto",
+      posicion: "top",
+      descripcion:
+        "Trabajo de Cálculo y Registros de Impuestos: una empresa ficticia compra productos silvestres con retención total del IVA (Res. Ex. SII N° 4095). Armé la planilla en Excel con fórmulas: **libro de compras y ventas** con 5 compras y 5 ventas, **libro diario**, **Formulario 29**, **DJ F3500** y una hoja de validación que cruza todos los montos.",
+      media: [
+        { tipo: "imagen", src: "assets/img/trabajos/planilla-f29-formulario.webp", alt: "Formulario 29 relleno: débitos, créditos, PPM y retención de IVA por cambio de sujeto" },
+        { tipo: "imagen", src: "assets/img/trabajos/planilla-f29-resumen.webp", alt: "Resumen de las líneas y códigos del F29 usados en el ejercicio" },
+        { tipo: "imagen", src: "assets/img/trabajos/planilla-libro-compras.webp", alt: "Libro de compras con 5 facturas de compra y su asiento contable" },
+        { tipo: "imagen", src: "assets/img/trabajos/planilla-libro-diario.webp", alt: "Libro diario del mes: debe y haber cuadran" },
+        { tipo: "imagen", src: "assets/img/trabajos/planilla-validacion.webp", alt: "Hoja de validación: cada monto cuadra entre libros, F29 y DJ F3500" },
+        { tipo: "imagen", src: "assets/img/trabajos/planilla-dj3500.webp", alt: "Declaración jurada F3500 de retenedores de cambio de sujeto" },
+      ],
+      enlaces: [{ texto: "Ver repositorio", url: "https://github.com/JoakoVRD-Designer/contabilidad" }],
+    },
+    {
+      titulo: "Factura de compra electrónica",
+      categorias: ["contabilidad"],
+      tamano: "normal",
+      posicion: "top",
+      fondo: "#ffffff",
+      descripcion:
+        "Diseño del modelo de factura de compra (DTE 46) del mismo trabajo: la empresa compradora retiene el 19 % del IVA al recolector y lo paga en el F29 (línea 117, código 39).",
+      media: [{ tipo: "imagen", src: "assets/img/trabajos/factura-compra-cambio-sujeto.webp", alt: "Factura de compra electrónica N° 201 con retención total de IVA" }],
+    },
+    {
       titulo: "Logo Joakovrd",
       categorias: ["logos"],
       tamano: "normal",
@@ -102,6 +133,17 @@ window.CV = {
         { tipo: "imagen", src: "assets/img/trabajos/axioma-render.webp", alt: "Render 3D de AXIOMA Dona en vista lateral" },
         { tipo: "imagen", src: "assets/img/trabajos/axioma-superior.webp", alt: "Render 3D de AXIOMA Dona visto desde arriba" },
       ],
+    },
+    {
+      titulo: "Ratios financieros · AFP Capital",
+      categorias: ["contabilidad"],
+      tamano: "ancho",
+      posicion: "top",
+      fondo: "#ffffff",
+      descripcion:
+        "Análisis de los estados financieros auditados de AFP Capital (2025 vs 2024): razón corriente, capital de trabajo, endeudamiento, margen neto y ROE, con la variación de cada partida y la lectura de los resultados.",
+      media: [{ tipo: "imagen", src: "assets/img/trabajos/ratios-afp-capital.webp", alt: "Tabla de ratios financieros de AFP Capital 2025 y 2024" }],
+      enlaces: [{ texto: "Ver repositorio", url: "https://github.com/JoakoVRD-Designer/contabilidad" }],
     },
     {
       titulo: "Marca DORN",
@@ -156,7 +198,7 @@ window.CV = {
     },
     {
       titulo: "Contabilidad · fábrica de camisas",
-      categorias: ["contabilidad"],
+      categorias: ["contabilidad", "planillas"],
       tamano: "alto",
       posicion: "top",
       descripcion:
@@ -165,6 +207,20 @@ window.CV = {
         { tipo: "imagen", src: "assets/img/trabajos/contabilidad-costos.webp", alt: "Detalle completo del cálculo: de la materia prima a la utilidad neta" },
         { tipo: "imagen", src: "assets/img/trabajos/contabilidad-hoja-costos.webp", alt: "Hoja de costos de ventas industriales llena" },
         { tipo: "imagen", src: "assets/img/trabajos/contabilidad-estado-resultados.webp", alt: "Estado de resultados lleno" },
+      ],
+      enlaces: [{ texto: "Ver repositorio", url: "https://github.com/JoakoVRD-Designer/contabilidad" }],
+    },
+    {
+      titulo: "Taller de decisiones empresariales",
+      categorias: ["contabilidad"],
+      tamano: "normal",
+      posicion: "top",
+      fondo: "#ffffff",
+      descripcion:
+        "Tres casos resueltos: aceptar o no un pedido especial (margen de contribución y capacidad), utilidad versus dinero disponible en el presupuesto de caja, y desviaciones entre lo presupuestado y lo real.",
+      media: [
+        { tipo: "imagen", src: "assets/img/trabajos/decisiones-empresariales-1.webp", alt: "Caso 1: pedido especial de Textiles Ñuble" },
+        { tipo: "imagen", src: "assets/img/trabajos/decisiones-empresariales-2.webp", alt: "Casos 2 y 3: presupuesto de caja y desviaciones del presupuesto" },
       ],
       enlaces: [{ texto: "Ver repositorio", url: "https://github.com/JoakoVRD-Designer/contabilidad" }],
     },
@@ -209,7 +265,7 @@ window.CV = {
     },
   ],
 
-  // PROYECTOS (con más detalle técnico)
+  // PROYECTOS (con más detalle técnico). enPdf: false = se ve en la web pero no en el CV en PDF
   proyectos: [
     {
       nombre: "DORN AGRO",
@@ -223,6 +279,7 @@ window.CV = {
         "Firmware en C++ con protecciones por sobrecorriente, batería baja y tiempo máximo; las reglas de riego viven en la placa.",
         "MQTT sobre TLS y órdenes firmadas con HMAC-SHA256: tener acceso al servidor no basta para mover la bomba.",
         "Cuentas con Firebase y demo con un ESP32 simulado que recorre el mismo código que el equipo real.",
+        "Lado de negocio: estudio de prefactibilidad (costos, ingresos y recuperación de la inversión) y un modelo con plan gratis y plan **Premium de $5.000 al mes**.",
       ],
       metricas: [
         { valor: "0,25 s", texto: "de la web al equipo y vuelta" },
@@ -237,6 +294,7 @@ window.CV = {
     },
     {
       nombre: "AXIOMA",
+      enPdf: false,
       bajada: "Router de IA + dispositivo físico",
       logo: "assets/img/logos/axioma.svg",
       descripcion:
@@ -246,6 +304,7 @@ window.CV = {
     },
     {
       nombre: "Conexión Servicio",
+      enPdf: false,
       bajada: "Pedidos y portal de cliente",
       logo: "assets/img/logos/conexion-servicio.svg",
       descripcion:
@@ -255,6 +314,7 @@ window.CV = {
     },
     {
       nombre: "Tribridge",
+      enPdf: false,
       bajada: "CLI para coordinar agentes de IA",
       descripcion:
         "Herramienta de línea de comandos para que Claude Code, Codex y Antigravity se deleguen trabajo y se revisen entre sí. Node puro, sin dependencias, funciona en Windows y tiene tests automáticos.",
@@ -271,7 +331,17 @@ window.CV = {
     },
   ],
 
+  // De lo más reciente a lo más antiguo
   experiencia: [
+    {
+      cargo: "Proyecto DORN · Torneo de Innovación",
+      lugar: "Instituto Tecnológico UCSC, sede Chillán · 2026",
+      etiqueta: "En curso",
+      puntos: [
+        "Desarrollo el prototipo de riego inteligente **DORN** para el torneo de innovación de la sede.",
+        "Preparé la solicitud de recursos a la sede: cofinanciamiento 50/50 de los insumos, impresión 3D del chasis diseñado en **SolidWorks** y apoyo técnico para integrar las placas (**ESP32-P4** y Arduino).",
+      ],
+    },
     {
       cargo: "Diseñador 3D Freelance",
       lugar: "Fiverr · Clientes internacionales",
@@ -305,6 +375,19 @@ window.CV = {
 
   habilidades: [
     {
+      grupo: "Contabilidad",
+      items: [
+        "Excel con fórmulas",
+        "Libro de compras y ventas",
+        "Formulario 29 (IVA)",
+        "Libro diario y mayor",
+        "Conciliaciones bancarias",
+        "Estados financieros y ratios",
+        "Remuneraciones",
+        "Legislación tributaria y laboral",
+      ],
+    },
+    {
       grupo: "Programación",
       niveles: [
         { nombre: "Python", nivel: "Medio-alto", valor: 78 },
@@ -315,7 +398,6 @@ window.CV = {
     { grupo: "Diseño 3D", items: ["SolidWorks", "Blender", "Cinema 4D", "KeyShot", "three.js"] },
     { grupo: "Desarrollo web", items: ["HTML / CSS", "Node.js", "Express", "Firebase", "Bases de datos", "Git / GitHub", "PWA"] },
     { grupo: "Electrónica y taller", items: ["ESP32-S3", "IoT", "MQTT", "Soldadura", "Fabricación"] },
-    { grupo: "Contabilidad", items: ["Libro diario y mayor", "Conciliaciones bancarias", "Estados financieros", "IVA y F29", "Remuneraciones", "Legislación tributaria y laboral"] },
     { grupo: "IA y automatización", items: ["Claude Code", "Codex", "Gemini", "Agentes con herramientas", "Automatización de tareas"] },
   ],
 

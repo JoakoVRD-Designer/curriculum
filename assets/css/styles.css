@@ -253,6 +253,13 @@ strong { color: var(--text); font-weight: 650; }
 }
 .hero__roles i { font-style: normal; color: var(--accent); }
 .hero__lead { margin-top: 22px; max-width: 54ch; font-size: clamp(17px, 1.6vw, 19px); line-height: 1.65; color: var(--text-2); }
+.hero__goal {
+  margin-top: 18px; max-width: 56ch; padding: 12px 16px; border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-line); background: var(--accent-soft); color: var(--text-2); font-size: 15.5px; line-height: 1.55;
+}
+.hero__goal strong {
+  margin-right: 8px; font: 600 11.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .14em; color: #ffc1c7;
+}
 .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
 .social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
@@ -399,6 +406,7 @@ strong { color: var(--text); font-weight: 650; }
 .work--contain .work__info { background: linear-gradient(0deg, rgba(7, 4, 5, .7), rgba(7, 4, 5, 0)); }
 .work__tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .work__title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+.work__desc { display: none; }
 .work__play {
   position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%;
   display: grid; place-items: center; background: var(--accent); color: #fff; box-shadow: 0 8px 24px -8px rgba(227, 38, 59, .9);
@@ -646,7 +654,7 @@ strong { color: var(--text); font-weight: 650; }
    IMPRESIÓN / PDF — se convierte en un CV clásico de 1–2 páginas
    ─────────────────────────────────────────────────────────────── */
 @media print {
-  @page { size: A4; margin: 13mm 14mm 12mm; }
+  @page { size: A4; margin: 11mm 13mm 10mm; }
 
   :root {
     --text: #1d1416; --text-2: #3a2e31; --muted: #6a5a5e; --faint: #8a7a7e;
@@ -655,35 +663,52 @@ strong { color: var(--text); font-weight: 650; }
     color-scheme: light;
   }
   html, body { background: #fff !important; color: var(--text); }
-  body { font-size: 9.6pt; line-height: 1.45; }
+  body { font-size: 9.4pt; line-height: 1.42; }
   * { box-shadow: none !important; text-shadow: none !important; }
   .reveal { opacity: 1 !important; transform: none !important; }
 
   .nav, .skip, .hero__bg, .hero__visual, .hero__cta, .social, .eyebrow, .stats, .marcas,
-  #trabajos, #en-vivo, #contacto, .footer, .viewer, .feature__media, .about__card .facts,
-  .project__logo, .feature__logo, .section__intro, .kicker, noscript { display: none !important; }
+  #en-vivo, #contacto, .footer, .viewer, .feature__media, .about__card .facts,
+  .project__logo, .feature__logo, .section__intro, .kicker, noscript,
+  .filters, .work__media, .work__play, .work__count, .work__tags { display: none !important; }
   .print-only { display: flex !important; }
 
   .wrap { width: 100% !important; }
   main { display: flex; flex-direction: column; }
   #sobre-mi { order: 1; }
   #experiencia { order: 2; }
-  #proyectos { order: 3; }
-  #habilidades { order: 4; }
+  #trabajos { order: 3; }
+  #proyectos { order: 4; }
+  #habilidades { order: 5; }
+
+  /* En el PDF la galería se vuelve una lista con los trabajos de contabilidad */
+  #trabajos h2 { font-size: 0; }
+  #trabajos h2::before { content: "Trabajos de contabilidad"; font-size: 10.5pt; }
+  .works { grid-template-columns: repeat(2, 1fr); grid-auto-rows: auto; gap: 7pt 16pt; }
+  .work { display: none; }
+  .work[data-cats~="contabilidad"] {
+    display: block; grid-column: auto !important; grid-row: auto !important; padding: 0; border: 0; border-radius: 0;
+    background: none; overflow: visible; break-inside: avoid;
+  }
+  .work__info { position: static; display: grid; gap: 2pt; padding: 0; background: none !important; }
+  .work__title { font-size: 10pt; }
+  .work__desc { display: block; font-size: 8.8pt; line-height: 1.45; color: var(--text-2); font-weight: 400; }
+  .hero__goal { margin-top: 6pt; padding: 0; border: 0; background: none; font-size: 9.6pt; max-width: none; }
+  .hero__goal strong { color: var(--accent); font-size: 8pt; }
   .hero { padding: 0 0 8pt; overflow: visible; }
   .hero__grid { display: block; }
   .hero__name { margin: 0; font-size: 27pt; line-height: 1; letter-spacing: -0.02em; }
   .hero__name span { display: inline; }
   .hero__name .accent { -webkit-text-fill-color: var(--accent); background: none; margin-left: .25em; }
   .hero__roles { margin-top: 5pt; font-size: 8.5pt; color: var(--muted); }
-  .hero__lead { margin-top: 7pt; font-size: 10pt; max-width: none; color: var(--text-2); }
+  .hero__lead { display: none; }   /* en el PDF el resumen va en «Perfil profesional» */
   .print-contact {
     flex-wrap: wrap; gap: 2pt 14pt; margin-top: 8pt; padding: 6pt 0; font-size: 8.8pt; color: var(--text-2);
     border-block: 1.5pt solid var(--accent);
   }
   .print-contact a { color: var(--accent); font-weight: 600; }
 
-  .section { padding: 0 !important; margin-top: 13pt; background: none !important; border: 0 !important; }
+  .section { padding: 0 !important; margin-top: 11pt; background: none !important; border: 0 !important; }
   .section__head { margin: 0 0 7pt; }
   .section h2 {
     max-width: none; font-size: 10.5pt; font-weight: 800; line-height: 1.35; letter-spacing: .1em; text-transform: uppercase;
@@ -736,11 +761,21 @@ strong { color: var(--text); font-weight: 650; }
   .tl__head h4 { font-size: 10.5pt; }
   .tl__place { margin: 1pt 0 4pt; font-size: 8.8pt; }
 
-  .skills { grid-template-columns: repeat(3, 1fr); gap: 8pt 16pt; }
-  .skill { break-inside: avoid; }
-  .levels { gap: 5pt; }
-  .level__bar { height: 3.5pt; background: var(--line); }
-  .level__bar::after { background: var(--accent); }
+  .no-pdf, .feature .chips, .project .chips { display: none !important; }
+  .projects { grid-template-columns: 1fr; }
+
+  /* Habilidades en línea: «Grupo: a · b · c» */
+  .skills { grid-template-columns: 1fr; gap: 3pt; }
+  .skill { display: flex; align-items: baseline; gap: 6pt; break-inside: avoid; }
+  .skill .card__title { flex: none; width: 40mm; margin: 0; }
+  .skill .chips, .levels { display: block; }
+  .skill .chip, .level { display: inline; padding: 0; border: 0; font-size: 9pt; color: var(--text-2); }
+  .skill .chip + .chip::before, .level + .level::before { content: " · "; color: var(--faint); }
+  .level__name { font-weight: 600; }
+  .level__label { font: inherit; color: var(--muted); }
+  .level__label::before { content: " ("; }
+  .level__label::after { content: ")"; }
+  .level__bar { display: none; }
 
   a { color: inherit; }
   h2, h3, h4 { break-after: avoid; }

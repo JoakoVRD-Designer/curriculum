@@ -5,12 +5,14 @@
   const CV = window.CV;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // El orden de aquí es el de los filtros de la galería
   const CATEGORIAS = {
-    logos: "Logos y marca",
+    contabilidad: "Contabilidad",
+    planillas: "Planillas Excel",
     "3d": "Diseño 3D",
+    logos: "Logos y marca",
     web: "Web y apps",
     iot: "IoT",
-    contabilidad: "Contabilidad",
     presentaciones: "Presentaciones",
   };
 
@@ -144,6 +146,7 @@
             CV.roles.flatMap((r, i) => (i ? [el("i", { "aria-hidden": "true" }, "·"), r] : [r]))
           ),
           el("p", { class: "hero__lead" }, rich(CV.presentacion)),
+          CV.objetivo ? el("p", { class: "hero__goal" }, el("strong", null, "Busco"), rich(CV.objetivo)) : null,
           el(
             "div",
             { class: "hero__cta" },
@@ -305,7 +308,9 @@
           "span",
           { class: "work__info" },
           el("span", { class: "work__tags" }, t.categorias.map((k) => el("span", { class: "tag" }, CATEGORIAS[k]))),
-          el("span", { class: "work__title" }, t.titulo)
+          el("span", { class: "work__title" }, t.titulo),
+          // Solo se ve en el PDF / al imprimir
+          el("span", { class: "work__desc" }, rich(t.descripcion || ""))
         )
       );
 
@@ -591,7 +596,7 @@
       resto.map((p) =>
         el(
           "article",
-          { class: "project card reveal" },
+          { class: `project card reveal${p.enPdf === false ? " no-pdf" : ""}` },
           el(
             "div",
             { class: "project__head" },
