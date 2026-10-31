@@ -79,6 +79,17 @@
   const externo = (url) => /^https?:\/\//.test(url);
   const linkAttrs = (url) => (externo(url) ? { href: url, target: "_blank", rel: "noopener" } : { href: url });
 
+  // Imagen para tarjetas: usa la miniatura de herramientas/miniaturas.py si existe y deja que el
+  // navegador elija la original en pantallas grandes. El visor siempre muestra la original.
+  function imgLiviana(src, sizes) {
+    const m = (window.MINIATURAS || {})[src];
+    return m ? { src: m.mini, srcset: `${m.mini} ${m.anchoMini}w, ${src} ${m.ancho}w`, sizes } : { src };
+  }
+  const TAMANOS = {
+    normal: "(min-width: 1000px) 380px, (min-width: 640px) 50vw, 100vw",
+    ancho: "(min-width: 1000px) 780px, 100vw",
+  };
+
   function sectionHead(num, id, kicker, title, intro) {
     return el(
       "div",
@@ -116,16 +127,20 @@
     const portada = CV.trabajos.find((t) => t.media[0].tipo === "video");
     const dorn = CV.proyectos.find((p) => p.destacado);
 
+    // En celulares se usa el video liviano; con «ahorro de datos» activado no se reproduce solo
+    const pantallaChica = window.matchMedia("(max-width: 700px)").matches;
+    const ahorroDatos = Boolean(navigator.connection && navigator.connection.saveData);
+    const animar = !reduceMotion && !ahorroDatos;
     const video = portada
       ? el("video", {
           class: "showcase__video",
-          src: portada.media[0].src,
+          src: pantallaChica && portada.media[0].srcMovil ? portada.media[0].srcMovil : portada.media[0].src,
           poster: portada.media[0].poster,
           muted: true,
           loop: true,
           playsinline: true,
-          autoplay: !reduceMotion,
-          preload: reduceMotion ? "none" : "auto",
+          autoplay: animar,
+          preload: animar ? "auto" : "none",
           "aria-label": portada.media[0].alt,
         })
       : null;
@@ -172,7 +187,13 @@
           portada
             ? el(
                 "button",
-                { class: "showcase", type: "button", "aria-label": `Ver ${portada.titulo} en grande`, onclick: () => Viewer.openItem(CV.trabajos.indexOf(portada)) },
+                {
+                  class: "showcase",
+                  type: "button",
+                  // El nombre accesible incluye el texto visible (etiqueta + título)
+                  "aria-label": `${CATEGORIAS[portada.categorias[0]]} ${portada.titulo}, ver en grande`,
+                  onclick: () => Viewer.openItem(CV.trabajos.indexOf(portada)),
+                },
                 video,
                 el("span", { class: "showcase__caption" }, el("span", { class: "tag" }, CATEGORIAS[portada.categorias[0]]), portada.titulo)
               )
@@ -239,7 +260,7 @@
               el(
                 "button",
                 { class: "marca", type: "button", style: `--fondo:${t.fondo || "#111"}`, "aria-label": `Ver ${t.titulo}`, onclick: () => Viewer.openItem(CV.trabajos.indexOf(t)) },
-                el("img", { src: t.media[0].src, alt: t.media[0].alt, loading: "lazy" })
+                el("img", { ...imgLiviana(t.media[0].src, "132px"), alt: t.media[0].alt, loading: "lazy" })
               )
             )
           )
@@ -267,12 +288,12 @@
           { class: "about" },
           el("div", { class: "about__text reveal" }, CV.perfil.map((p) => el("p", null, rich(p)))),
           el(
-            "aside",
+            "div",
             { class: "card about__card reveal" },
             el(
               "dl",
               { class: "facts" },
-              datos.map(([ic, k, v]) => el("div", { class: "fact" }, icon(ic), el("dt", null, k), el("dd", null, v)))
+              datos.map(([ic, k, v]) => el("div", { class: "fact" }, el("dt", null, icon(ic), k), el("dd", null, v)))
             ),
             el("h3", { class: "card__title" }, "Cómo soy"),
             chips(CV.cualidades),
@@ -295,7 +316,13 @@
       const thumb =
         m.tipo === "video"
           ? el("video", { class: "work__media", src: m.src, poster: m.poster, muted: true, loop: true, playsinline: true, preload: "none", "aria-hidden": "true" })
-          : el("img", { class: "work__media", src: m.src, alt: m.alt || t.titulo, loading: "lazy", decoding: "async" });
+          : el("img", {
+              class: "work__media",
+              ...imgLiviana(m.src, TAMANOS[t.tamano === "ancho" ? "ancho" : "normal"]),
+              alt: m.alt || t.titulo,
+              loading: "lazy",
+              decoding: "async",
+            });
 
       const card = el(
         "button",
@@ -393,7 +420,7 @@
             )
           ),
           el(
-            "aside",
+            "div",
             { class: "live__side" },
             el(
               "div",
@@ -572,7 +599,11 @@
           el(
             "div",
             { class: "feature__media" },
-            el("img", { src: destacado.imagen, alt: `Captura de ${destacado.nombre}`, loading: "lazy" })
+            el("img", {
+              ...imgLiviana(destacado.imagen, "(min-width: 1000px) 580px, 100vw"),
+              alt: `Captura de ${destacado.nombre}`,
+              loading: "lazy",
+            })
           ),
           el(
             "div",

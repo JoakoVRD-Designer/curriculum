@@ -40,6 +40,15 @@ python3 -m http.server 8080
 Puedes poner varias imágenes en `media` (se recorren con las flechas) o un video:
 `{ tipo: "video", src: "assets/video/mi-video.mp4", poster: "assets/img/trabajos/portada.webp" }`.
 
+3. (Opcional, para que cargue más rápido en celulares) crea las miniaturas de la galería:
+
+```bash
+pip install pillow            # solo la primera vez
+python3 herramientas/miniaturas.py
+```
+
+Guarda versiones livianas en `assets/img/mini/` y las anota en `assets/js/miniaturas.js`. Si no lo corres, la página igual funciona con la imagen original.
+
 ### Lo que sale en el PDF
 
 - `objetivo` es la frase que va después de «Busco», en el inicio y en el PDF.
@@ -79,13 +88,21 @@ Si publicas en otra dirección, cámbiala en `sitio` (en `data.js`) y en las eti
 ```
 index.html                 estructura de la página
 cv.html                    CV de 1 página (se rellena con data.js)
+404.html                   página para enlaces que no existen
 assets/js/data.js          ← contenido (edita aquí)
 assets/js/main.js          dibuja la página, galería, visor y directos
+assets/js/miniaturas.js    lista de miniaturas (la crea herramientas/miniaturas.py)
 assets/css/styles.css      diseño de pantalla y de impresión
 assets/css/cv.css, assets/js/cv.js   diseño y armado del CV de 1 página
+assets/fonts/              fuentes Inter, JetBrains Mono y Source Serif 4 (licencia OFL)
 assets/img/logos/          logos y marcas
 assets/img/trabajos/       imágenes del portafolio
-assets/video/              videos
+assets/img/mini/           miniaturas de la galería
+assets/video/              videos (con versión liviana para celulares)
 assets/cv/                 CV en PDF
 assets/img/og.jpg          imagen de vista previa al compartir
+herramientas/              scripts de apoyo
+sitemap.xml                lista de páginas para Google
 ```
+
+La página se revisó con Lighthouse: 97–100 en rendimiento y 100 en accesibilidad, buenas prácticas y SEO.

@@ -119,7 +119,13 @@ window.CV = {
       descripcion:
         "Animación del prototipo de AXIOMA: el equipo armado se desarma y muestra cada pieza por dentro — anillo de luz, micrófonos 360°, parlantes, placa de control y base de carga USB-C.",
       media: [
-        { tipo: "video", src: "assets/video/axioma-despiece.mp4", poster: "assets/img/trabajos/axioma-prototipo.webp", alt: "Video del prototipo AXIOMA desarmándose pieza por pieza" },
+        {
+          tipo: "video",
+          src: "assets/video/axioma-despiece.mp4",
+          srcMovil: "assets/video/axioma-despiece-movil.mp4", // versión liviana para celulares (opcional)
+          poster: "assets/img/trabajos/axioma-prototipo.webp",
+          alt: "Video del prototipo AXIOMA desarmándose pieza por pieza",
+        },
       ],
       enlaces: [{ texto: "Ver repositorio", url: "https://github.com/JoakoVRD-Designer/AXIOMA" }],
     },
@@ -311,7 +317,7 @@ window.CV = {
       bajada: "Riego inteligente con IoT e IA",
       destacado: true,
       imagen: "assets/img/trabajos/dorn-panel.webp",
-      logo: "assets/img/logos/dorn-isotipo.webp",
+      logo: "assets/img/logos/dorn-isotipo-chico.webp",
       descripcion:
         "Sistema de riego para pequeños agricultores: un **ESP32-S3** con sensores controla una bomba de nanoburbujas y una **app web instalable** lo maneja en tiempo real desde cualquier parte del mundo, con un asistente de IA que lee los sensores, consulta el clima y decide cuándo regar.",
       puntos: [
