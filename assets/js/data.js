@@ -405,6 +405,18 @@ window.CV = {
       ],
     },
     {
+      cargo: "Vendedor (Práctica)",
+      lugar: "Hites · Chillán",
+      etiqueta: "Presencial",
+      puntos: [
+        "Atención directa al público, asesoría de compra y apoyo en la operación diaria de tienda.",
+        "Trato cercano con clientes, manejo de consultas y trabajo orientado al cumplimiento de metas.",
+      ],
+      cvPuntos: [
+        "Atención directa al público, asesoría de compra y cumplimiento de metas en tienda.",
+      ],
+    },
+    {
       cargo: "Diseñador 3D Freelance",
       lugar: "Fiverr · Clientes internacionales",
       etiqueta: "Remoto",
@@ -466,7 +478,7 @@ window.CV = {
     },
     { grupo: "Diseño 3D", items: ["SolidWorks", "Blender", "Cinema 4D", "KeyShot", "three.js"] },
     { grupo: "Desarrollo web", items: ["HTML / CSS", "TypeScript", "Vite", "Node.js", "Express", "Firebase", "Bases de datos", "Git / GitHub", "PWA"] },
-    { grupo: "Electrónica y taller", items: ["ESP32-S3", "IoT", "MQTT", "Soldadura", "Fabricación"] },
+    { grupo: "Electrónica y taller", items: ["Reparación de placas PCB", "ESP32-S3", "IoT", "MQTT", "Soldadura electrónica", "Soldadura TIG / MIG / MAG / MMA", "Instalaciones eléctricas completas", "Carpintería", "Fabricación"] },
     { grupo: "IA y automatización", items: ["Claude Code", "Codex", "Antigravity", "Gemini", "LLMs locales", "Agentes con herramientas", "Automatización de tareas"] },
   ],
 
