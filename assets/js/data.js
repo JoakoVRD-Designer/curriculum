@@ -476,7 +476,7 @@ window.CV = {
         { nombre: "C++", nivel: "Básico-medio", valor: 45 },
       ],
     },
-    { grupo: "Diseño 3D", items: ["SolidWorks", "Blender", "Cinema 4D", "KeyShot", "three.js"] },
+    { grupo: "Diseño 3D y gráfico", items: ["SolidWorks", "Blender", "Cinema 4D", "KeyShot", "three.js", "Adobe Photoshop"] },
     { grupo: "Desarrollo web", items: ["HTML / CSS", "TypeScript", "Vite", "Node.js", "Express", "Firebase", "Bases de datos", "Git / GitHub", "PWA"] },
     { grupo: "Electrónica y taller", items: ["Reparación de placas PCB", "ESP32-S3", "IoT", "MQTT", "Soldadura electrónica", "Soldadura TIG / MIG / MAG / MMA", "Instalaciones eléctricas completas", "Carpintería", "Fabricación"] },
     { grupo: "IA y automatización", items: ["Claude Code", "Codex", "Antigravity", "Gemini", "LLMs locales", "Agentes con herramientas", "Automatización de tareas"] },
