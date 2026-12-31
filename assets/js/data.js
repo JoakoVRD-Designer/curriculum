@@ -19,7 +19,7 @@ window.CV = {
 
   // Qué buscas, después de la palabra "Busco". Los reclutadores lo leen primero (sale en el inicio y en el PDF)
   objetivo:
-    "mi práctica profesional en contabilidad o mi primer empleo. También tomo proyectos de desarrollo web y diseño 3D.",
+    "oportunidades remotas o presenciales en desarrollo web, automatización con IA o contabilidad (también tomo proyectos freelance).",
 
   // Frase corta del inicio
   presentacion:
@@ -53,7 +53,7 @@ window.CV = {
   // Contenido extra del CV de 1 página (cv.html). Lo demás sale de experiencia, formación y habilidades.
   cvUnaPagina: {
     resumen:
-      "Técnico de Nivel Medio en Contabilidad con formación en planillas Excel con fórmulas, libro de compras y ventas, Formulario 29 y análisis de estados financieros. También desarrollo software, sistemas IoT y diseño 3D. Busco mi práctica profesional en contabilidad.",
+      "Técnico de Nivel Medio en Contabilidad con formación en planillas Excel con fórmulas, libro de compras y ventas, Formulario 29 y análisis financiero. Desarrollo aplicaciones web, automatización y herramientas con IA (Python, JavaScript/TypeScript, Node.js), además de sistemas IoT y diseño 3D. Disponible para trabajo remoto y proyectos.",
     proyectos: [
       {
         nombre: "Planilla F29 y libros contables",
@@ -64,9 +64,12 @@ window.CV = {
         ],
       },
       {
-        nombre: "Análisis financiero de AFP Capital",
-        detalle: "Estados financieros auditados 2025 vs 2024",
-        puntos: ["Calculé 6 ratios y la variación de 8 partidas: la razón corriente cayó de 1,01 a 0,92."],
+        nombre: "Lumen Slides · editor de presentaciones con IA",
+        detalle: "TypeScript, Vite, HTML, API interna",
+        enlace: "https://github.com/JoakoVRD-Designer/Presentaciones-Professional",
+        puntos: [
+          "Editor de presentaciones HTML con animaciones, transiciones 3D y API interna para que una IA cree o modifique diapositivas en vivo.",
+        ],
       },
       {
         nombre: "DORN AGRO · riego inteligente con IoT e IA",
@@ -77,12 +80,21 @@ window.CV = {
           "Hice el estudio de prefactibilidad y el modelo de negocio: plan gratis y Premium de $5.000/mes.",
         ],
       },
+      {
+        nombre: "Tribridge · CLI para coordinar agentes de IA",
+        detalle: "Node.js puro, CLI, tests automatizados",
+        enlace: "https://github.com/JoakoVRD-Designer/tribridge",
+        puntos: [
+          "Herramienta de línea de comandos para que Claude Code, Codex y Antigravity se deleguen tareas y revisen cambios entre sí.",
+        ],
+      },
     ],
     // Habilidades resumidas para que el CV quepa en 1 página
     habilidades: [
       { grupo: "Contabilidad", items: ["Excel con fórmulas", "libro de compras y ventas", "Formulario 29 (IVA)", "libro diario y mayor", "conciliaciones bancarias", "estados financieros y ratios", "remuneraciones"] },
-      { grupo: "Software", items: ["Python y JavaScript (medio-alto)", "C++ (básico)", "Node.js", "Express", "Firebase", "Git"] },
-      { grupo: "Diseño 3D y electrónica", items: ["SolidWorks", "Blender", "Cinema 4D", "KeyShot", "ESP32", "IoT", "soldadura"] },
+      { grupo: "Software", items: ["Python y JavaScript (medio-alto)", "TypeScript", "Node.js", "Express", "HTML/CSS", "C++ (básico)", "Firebase", "Git"] },
+      { grupo: "IA y automatización", items: ["Claude Code", "Codex", "Antigravity", "LLMs locales", "agentes con herramientas"] },
+      { grupo: "Diseño 3D y electrónica", items: ["SolidWorks", "Blender", "Cinema 4D", "KeyShot", "three.js", "ESP32", "IoT", "soldadura"] },
     ],
   },
 
@@ -453,9 +465,9 @@ window.CV = {
       ],
     },
     { grupo: "Diseño 3D", items: ["SolidWorks", "Blender", "Cinema 4D", "KeyShot", "three.js"] },
-    { grupo: "Desarrollo web", items: ["HTML / CSS", "Node.js", "Express", "Firebase", "Bases de datos", "Git / GitHub", "PWA"] },
+    { grupo: "Desarrollo web", items: ["HTML / CSS", "TypeScript", "Vite", "Node.js", "Express", "Firebase", "Bases de datos", "Git / GitHub", "PWA"] },
     { grupo: "Electrónica y taller", items: ["ESP32-S3", "IoT", "MQTT", "Soldadura", "Fabricación"] },
-    { grupo: "IA y automatización", items: ["Claude Code", "Codex", "Gemini", "Agentes con herramientas", "Automatización de tareas"] },
+    { grupo: "IA y automatización", items: ["Claude Code", "Codex", "Antigravity", "Gemini", "LLMs locales", "Agentes con herramientas", "Automatización de tareas"] },
   ],
 
   idiomas: [{ nombre: "Español", nivel: "Nativo" }],
